@@ -1,22 +1,27 @@
-# 通用综合参考图 Prompt 模板
+# 通用双图参考 Prompt 模板
 
-使用前填充方括号；删除不适用字段，不保留虚构信息。优先用输入真实图像裁切/合成保留包装文字和商标。模板不是最终视频 Prompt。
+使用前填写方括号并删除不适用项。两张图分别生成，不是同一画布上的两张图。真实照片优先；精确标签可用无变形合成。以下为图片生成指令，不是视频 Prompt。
+
+## 图 A：Product Appearance & Structure Reference
 
 ```text
-Create ONE product consistency reference sheet for AI video generation, using the supplied real product photos as the primary reference.
-
-Product identity: [brand, SKU, confirmed capacity, packaging version].
-Source hierarchy: [authoritative real photo references; secondary references; conflicting references to exclude].
-Canvas: square 1:1, target 4096 × 4096 if supported, pure white #FFFFFF background, realistic neutral commercial product photography, independent non-overlapping panels, no marketing design.
-
-Largest panel: complete front view, faithfully preserve [silhouette, packaging artwork, label placement, colors, material, closure]. Do not invent or rewrite packaging text.
-Secondary views: [side/back or other verified angles], preserve true thickness, shape and label placement.
-Mechanical detail: [verified closed/open/locked/unlocked states, nozzle or opening, stem and cap details]. Show only physically plausible states.
-Scale reference: [real adult hand holding the product as in the provided reference], preserve relative scale, realistic fingers and grip, no face.
-Contents and dispensing: [confirmed color, opacity, sheen, viscosity, texture, outlet and action]. If dispensing is not evidenced, omit or explicitly designate it as illustrative outside the image.
-Layout: [adapted non-equal layout and module selection]. Keep the main product complete and largest. Minimal short English module labels only if needed. Different panels depict the same SKU, not a product bundle.
-
-Negative constraints: no brand or packaging redesign, no mixed packaging versions, no altered proportions, no invented text, no extra bottles inside a panel, no impossible dispenser motion, no incorrect contents, no unverified material characteristics, no foam by default, no ingredient props, no promotional claims, no before/after hair, no face, no lifestyle setting, no watermark.
+Create ONE square 1:1 reference image A, target 2048 x 2048 if supported, pure white background, neutral realistic product photography. 
+Identity: [brand, SKU, capacity, current packaging version]. Source priority: [current real front/back/side photographs; supplemental images; excluded conflicts].
+Show three full product views side by side: FRONT / SIDE / BACK, with consistent physical scale and aligned bases. Front and back receive sufficient width; side preserves actual depth, shoulders and contours. All three views show the normal CLOSED / LOCKED state if supported by the actual package. No exposed unlocked stem in ordinary display views when the real locked pump hides it. Preserve actual body shape, color, material, label artwork and text, closure geometry. Do not redraw or mix packaging versions. Omit removable promotional tags unless requested. No hands, liquid samples, open pump, marketing elements, foam or lifestyle scenery.
 ```
 
-交付前按照质检清单核对图像。若精确标签无法通过生成方式保留，改用实际照片的无变形合成，或向用户披露文字偏差并建议补充高分辨率母图。不要把参考图格子、模块文字或多视图直接复制为视频画面。
+## 图 B：Product Interaction & Texture Reference
+
+```text
+Create ONE separate square 1:1 reference image B, target 2048 x 2048 if supported, pure white background, neutral realistic macro photography, four independent panels when applicable.
+Identity and source priority: [same SKU and exact packaging version as image A, original photos].
+HAND SCALE: adult hand naturally grips the complete product at the true relative scale, no face, normal closed/locked state.
+PUMP STRUCTURE: compare actual locked and unlocked close-ups side by side. Preserve [nozzle, collar, actual stem color and material, relative dimensions]. The locked state hides the stem only if supported by the real product. The unlocked state exposes the real stem.
+TEXTURE: separate small sample of [verified color, opacity, sheen, texture] on a neutral white surface. Do not mistake liquid coating an extracted dip tube for a free-flowing liquid column. No foam, no invented particles.
+DISPENSING: depict a finger pressing the unlocked pump downward partway, with the real stem color and geometry unchanged and its exposed length reduced, product exiting the actual nozzle into a receiving palm or container. Match the texture panel. If actual dispensing footage/photos are unavailable, identify this as illustrative outside the image, or omit if evidence is insufficient.
+Use minimal English module titles. No packaging redesign, impossible mechanics, mixed versions, extraneous props or marketing. For non-pump packaging, adapt opening and dispensing panels to verified structure.
+```
+
+## 使用与交付
+
+静物、旋转、结尾定帧优先 A；开合及出液优先 B（必要时补 A）；手持、UGC 使用按需 A+B。遵守模型输入限制，明确不同格子是同一 SKU 的不同视图/状态，不复制参考图排版到视频。逐模块及跨图质检，优先局部修复，报告真实像素及推断项。若精确标签无法保留，优先实际照片合成，披露偏差。
