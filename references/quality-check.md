@@ -1,6 +1,6 @@
 # Pre-delivery review
 
-Fail and revise if any critical item below is violated. No numerical quality score or claim of guaranteed conversion. Report only meaningful caveats to the user.
+Fail and revise if any critical item below is violated. The internal hook heuristic below is permitted; never claim guaranteed conversion. Report only meaningful caveats to the user.
 
 1. Intent: number, duration, scenario, products, reference order, language and character count satisfy user request.
 2. Marketing: one coherent audience hypothesis; visible opening; spoken hook adds information; product appears for a reason; payoff and action fit awareness and format. No unverified superiority or manufactured urgency.
@@ -13,3 +13,7 @@ Fail and revise if any critical item below is violated. No numerical quality sco
 
 ## Post-generation review (when footage is provided)
 Inspect actual frames/clips rather than inferring quality from prompt. Identify failure by shot: identity, shape, product, liquid, hair, hands, Thai, continuity, compliance. Distinguish visual acceptance from claim substantiation. Fix by replacing problematic clip or reference first; do not keep appending synonyms. Preserve good clips. Do not assert visual inspection of unavailable video.
+
+## 45分内部钩子筛选（启发式，非实证预测）
+九项各1–5分：目标人群识别度、第二拍衔接、具体性、邻近可信依据、悬念、画面可生成性、信任与自然口语、新颖性、产品转化关联度。初始建议>=36/45且单项>=3，后续按实际数据校准。无口播ASMR按视觉和感官表现评估，不因省略口播或CTA扣分。事实、物理或合规错误直接否决。
+额外硬门：使用动机与前中后状态连续；每10秒片段最多3镜头、每镜头一个核心动作；口播不跨边界断句；无虚构试用、功效证据、促销、因果；双图按实际顺序映射；完整单条脚本/Prompt总字符<=15000（全部字段与空白），更严限制优先，实际计数；默认无字幕/水印，必要披露优先。先讨论创意时不提前写完整Prompt。
