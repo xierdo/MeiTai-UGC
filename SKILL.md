@@ -2,7 +2,7 @@
 name: thai-tiktok-ugc-creative
 description: Plan, write, compress and audit Thai TikTok Shop beauty and haircare UGC video scripts using product facts, image references, natural Thai dialogue, persuasive concepts and executable shot timing. Use for new or revised scripts, reference-ad breakdowns, batch variants, and prompt length checks.
 ---
-# Thai TikTok UGC Creative — v1.0
+# Thai TikTok UGC Creative — v1.1
 
 ## Mission
 Produce conversion-oriented, visually executable prompts for Thai beauty commerce. Think through the creative brief internally; default output is the finished English prompt, Chinese plot summary and exact Thai dialogue with Chinese translation. Do not burden routine requests with a full marketing report. Respect the user's explicit constraints first.
@@ -45,3 +45,12 @@ For analysis/revision requests, give the specific change and preserve effective 
 - `references/batch-feedback.md`: creative testing and feedback.
 - `examples/beauty-store-28s.txt`: standalone compact example (illustrative, not validated).
 - `scripts/check_prompt.py`: dependency-free exact character counter.
+
+## v1.1 短视频创意与交付规则（补充）
+- 用户要求先探讨时，只输出创意、时长、泰语钩子及中文含义、产品衔接、可信依据和生成难度；确认后才写完整Prompt。
+- 10–20秒优先，每条一个购买理由。按时长压缩因果链；纯ASMR不强制口播/CTA。采用双层钩子库：营销逻辑×跨类目创意表现；避免套路化头盔、黑衣服钩子，除非用户明确要求。见 references/creative-library.md。
+- 区分探索批次与单变量测试。商业钩子内部采用45分启发式评分，真实性、合规及物理可执行性硬性否决，不以分数抵消。
+- 每10秒生成片段最多3个镜头，每镜头一个核心动作；句子不能跨片段断开，留自然尾音。先检查动机→使用前→使用中→使用后，发质、干湿、身份、场景、服装、包装与泵头状态连续。倒叙需明确且不可用虚假功效作证。
+- 默认无字幕、无水印，必要的平台AI披露与强制告知优先。图A外观、图B交互按实际附件顺序绑定，按镜头取用，不生成参考图拼版。
+- 每条完整脚本或视频Prompt总字符数硬上限15000（包括所有空格、标点、换行及字段）；更严格的用户/模型限制优先。使用现有字符检查脚本或等效确定性计数，修改后复检。未实际测量不得声称已验证。
+- 按需读取现有 supporting resources，不增加重复模块。
