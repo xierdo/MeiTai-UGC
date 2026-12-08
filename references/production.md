@@ -30,3 +30,6 @@ Phone-level exposure, slight natural handheld sway, realistic autofocus and skin
 
 ## Model adaptation
 When the requested runtime, references, lip-sync or single-shot mode are unsupported or uncertain, write modular segments and explain the limitation; do not promise a particular Kling, Jimeng or Topview feature without verification. For production constraints use the user-provided cap; when unknown, default compact and offer a longer version only if useful. Never claim a video has been generated unless it actually has.
+
+## 短视频状态连续性及动作预算
+10秒片段最多3镜头，每镜头仅一个核心动作。口播在片段边界完整收句，尽量留约0.5秒尾音。相邻镜头身份、发质、服装、环境和产品状态连续；时间跳跃用明确剪辑表达。先检查使用动机、使用前干发状态、使用中湿发、使用后吹干状态（仅在需要时展示）；不瞬间干湿转换，不提前展示护理后效果。倒叙仅在明确标识且证据支持时使用。产品静物/普通手持默认锁闭，按压从真实解锁状态开始，杆件颜色材质不变，料体从真实泵嘴流出。参考图A外观、B交互，按实际附件顺序映射。禁止复制参考图拼版到视频；不强制金勺、泡沫或结尾微笑。默认无字幕/水印，必要披露优先。
