@@ -32,3 +32,7 @@ Obtain the actual reference or transcript when available. Label mini-blocks by f
 
 ## Sources and provenance
 Conceptual inspiration: Derick Carneiro, “How I Write Ads That Make Strangers Buy” (article link supplied by user: https://x.com/derickcarneiro_/status/2123414633935520052). Reviewed adaptations: https://github.com/leonardoperin14/copywriting-skills/blob/main/cold-traffic-ad-copy/SKILL.md and https://github.com/leonardoperin14/copywriting-skills/blob/main/persuasive-copy-4-sales/SKILL.md. This skill is an independent, localized implementation, not a copy of their instructions and not affiliated with them. No performance validation is implied.
+
+## 短时长因果链
+钩子→痛点/欲望→可证实原因→解法→机制→证据→行动，根据时长和意识阶段取舍。10秒：2秒钩子+6秒演示+2秒收尾；15秒：3秒钩子+3秒转折+6秒演示+3秒收尾；20秒：3秒钩子+4秒转折+3秒产品+7秒使用+3秒收尾。节奏为可调整建议，纯ASMR不强制CTA。重要说法旁须有可信依据，真实包装/容量/用法可展示，AI画面仅示意，不是功效实证。不得虚构头皮油脂导致脱发等确定性机制、无刺激保证、使用天数、价格或竞品优劣。痛点与产品衔接不得暗示未经证实的治疗效果。商业CTA一个动作，曝光型可自然提问或收藏。
+补充框架参考：用户提供的泰语UGC手册（其自述改编自Machina UGC Scriptwriter）；本技能独立适配10–20秒AI制作，不照搬SKU事实或未经验证示例。
