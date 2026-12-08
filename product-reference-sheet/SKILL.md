@@ -1,15 +1,15 @@
 ---
 name: product-reference-sheet
-description: Analyze real product photos and create a single product consistency reference sheet for AI-generated UGC and ecommerce video. Use for product appearance, packaging, dispenser mechanics, real hand scale, texture and dispensing references, or when consolidating multiple product images into one model-ready sheet.
+description: Analyze real product photos and create one or two product consistency reference sheets for AI-generated UGC and ecommerce video. Use for product appearance, packaging, dispenser mechanics, real hand scale, texture and dispensing references, or when consolidating multiple product images into one model-ready sheet.
 ---
 
 # Product Consistency Reference Sheet
 
-版本：v1.0（初始规范，待实际视频生成验证）
+版本：v1.1（双图规范；已完成首轮静态方案反馈，双图及视频效果待验证）
 
 ## 目标与边界
 
-将 SKU 的独有物理信息整合为一张清晰的模型参考图，而非消费者营销图。默认输出一张图，优先保真而非美化。适用于洗发水、发膜、牙膏、精华及其他个护产品，亦可迁移至其他品类。
+将 SKU 的独有物理信息整合为清晰的模型参考图，而非消费者营销图。默认输出两张独立参考图（A 外观结构，B 使用交互），优先保真而非美化。适用于洗发水、发膜、牙膏、精华及其他个护产品，亦可迁移至其他品类。
 
 产品参考图负责物理一致性；人物、场景、剧情、口播、功效均独立管理。不将具体 SKU 数据或私有实拍素材固化到本技能。
 
@@ -18,20 +18,22 @@ description: Analyze real product photos and create a single product consistency
 1. 检查用户提供的所有原始实拍图、白底图、侧背图、手持图、结构图、料体图。记录已证实的事实、冲突与未知项。若当前无法查看图片，不得假装已读。
 2. 建立当前 SKU 的视觉锚点：包装版本、整体形状、颜色与材质、标签图案和可见文字、开合结构、真实相对尺寸、内容物和出液方式。仅选择模型容易误判且与镜头相关的信息。
 3. 解决冲突：同一 SKU、同一包装版本的清晰实拍优先于生成图和修饰白底图；旧版实拍不自动覆盖用户明确确认的新版。文字或结构冲突无法判定时标记待确认，不混合版本、不臆造细节。关键缺失时请求补图，非关键缺失则省略或标注假设。
-4. 按产品结构选择非等分布局，默认一个主视觉与必要的独立辅模块。泵瓶可采用五模块，其他包装动态调整。详见 [布局规范](references/layout-standard.md)。
+4. 按产品结构选择双图布局；图 A 为静态外观，图 B 为动态交互参考。先建立逐模块状态表（包装版本、关闭/锁闭、开启/解锁、按压中），核对每一处机械部件颜色及结构。简单 SKU 可合并为一张，其他包装动态调整。详见 [布局规范](references/layout-standard.md)。
 5. 按 [Prompt 模板](assets/prompt-template.md) 生成完整图像指令。使用原始图片作为视觉输入；精确商标、标签文字优先使用真实图片裁切或无变形合成，不能保证生成模型逐字复制。
 6. 若用户只要求分析、方案或先对话，先输出视觉锚点、布局、冲突及缺失项，不生成图片。用户确认后，且具备图像生成/合成能力时，制作参考图。没有能力时输出可直接使用的 Prompt，不声称生成成功。
-7. 使用 [质检清单](references/quality-checklist.md) 检查最终图像并针对错误修订。通过静态质检不代表视频生成一致性已验证。
-8. 交付并按授权归档：建议文件名 BRAND_SKU_capacity_product-reference_v01.webp（或 png）。不擅自上传私有素材、覆盖既有文件、修改产品知识库。后续基于实际生成视频的错误案例迭代技能版本。
+7. 使用 [质检清单](references/quality-checklist.md) 检查每张图、每模块及跨图一致性。优先局部修复错误区域，保护正确区域；修订后重新检查全部关联状态。通过静态质检不代表视频生成一致性已验证。
+8. 交付并按授权归档：建议文件名 BRAND_SKU_capacity_ref-A-appearance_v01.webp 与 BRAND_SKU_capacity_ref-B-interaction_v01.webp（或 png）。不擅自上传私有素材、覆盖既有文件、修改产品知识库。后续基于实际生成视频的错误案例迭代技能版本。
 
 ## 默认交付
 
-- 一张 1:1 纯白背景参考图，目标 4096 × 4096；根据实际工具支持输出并报告真实像素，不把插值放大称为原生4K。
-- 非等分布局，主产品正面最大，其他模块独立、无重叠、间隔清楚。
+- 默认两张独立 1:1 纯白背景参考图，每张目标 2048 × 2048（2K）；报告真实像素，不把插值放大称为原生2K。
+- A：正面、侧面、背面，同一比例，底部对齐，默认正常锁闭/关闭状态。B：手持比例、开合结构、独立料体微距、按压出液（按包装适配）。模块独立、无重叠，短英文标签。
+- 常规静物与普通手持默认关闭/锁闭；仅指定开合演示或使用镜头开启。真实结构不支持锁闭时按实物处理。开合时杆件颜色及材质恒定，仅露出长度按行程变化。
+- 料体图优先展示独立样本，原始附着于抽出泵管的料体照片仅用于确认颜色、光泽、透明度与质感，不能将管子轮廓误当料体流动。未实拍的出液为示意，不能认定实际流量或黏度。
 - 真实商业产品摄影，无营销设计；仅在必要时使用短英文模块标签。
 - 不展示泡沫、原料摆拍、成分/功效说明、洗前洗后对比、人物面部或场景，除非用户明确要求或某特征确属不可替代的 SKU 锚点。默认不生成未提供实拍依据的泡沫。
 - 同一个产品在多个格子出现仅代表不同视图，不代表组合售卖；视频 Prompt 需明确按镜头取用单个产品，不复制整张参考图的排版或所有瓶子。
-- 不强制五宫格。只展示最少但足够的视觉信息；当一张图导致细节不可读或模型混淆时，经用户同意可拆分。
+- 不强制固定宫格。简单 SKU 可合并为一张；复杂 SKU 按需调整。静物或旋转展示调用 A；出液/开合调用 B，必要时补 A；手持、口播及使用镜头按需 A+B。遵循目标模型输入限制，不默认同时上传所有图。
 
 ## 输出状态
 
