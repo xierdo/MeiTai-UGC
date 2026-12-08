@@ -20,3 +20,6 @@ Use natural Central Thai / Bangkok conversational phrasing, exact Thai script in
 
 ## Timing and verification
 Thai text does not have reliable word boundaries, so count by utterance/syllable estimate, then read aloud at normal speed if possible. Allow 0.3–0.8s per natural turn/pause as a planning allowance, not a measured speaking rate. If a line appears too long for its slot, shorten it rather than accelerating delivery. Use short questions and direct answers; do not let actors talk over each other. Reserve time for hands, product visibility and payoff; dialogue can overlap physical actions when plausible. Use exact Arabic numerals or write Thai spoken number words as appropriate. If timing is important, verify actual TTS or native audio separately; text review does not establish lip sync or native pronunciation. For claims prefer appearance/feel language (ดู, รู้สึก, ช่วย) only when substantiated; these words do not automatically make an unsupported claim acceptable. Avoid treatment, permanent or guaranteed claims.
+
+## 泰语短口播
+零热身，直接用具体行为、物体、数字或问题开场。避免用 ของมันต้องมี、ปังมาก、ดีที่สุด、การันตีผลลัพธ์ 等空洞广告语代替真实信息；符合人设且有意义的口语不必一概禁用。虚拟主播不编造使用经历，CTA只保留一个动作。泰语按实际录音/TTS与音节校准，不套英文词数，不编造统一音节每秒阈值。10秒片段不跨界断句，尽量留约0.5秒尾音。未实测的时长标估算，ASMR可无口播。
