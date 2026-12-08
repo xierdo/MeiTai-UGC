@@ -1,4 +1,4 @@
-# MeiTai UGC — Thai TikTok UGC Creative v1.3
+# MeiTai UGC — Thai TikTok UGC Creative v1.4
 
 An AI agent skill for Thai TikTok Shop haircare and beauty UGC: creative strategy, localized Thai dialogue, product-reference fidelity, video prompts and quality checks.
 
@@ -27,3 +27,6 @@ v1.0 采用独立实现：借鉴四次销售、先 brief 再脚本、认知阶�
 
 ## v1.3
 独立可复制英文视频Prompt，短泰语对白内置并逐句复查，所有泰文附中文翻译；长泰语旁白单独输出ElevenLabs配音稿，画面不生成讲话嘴型。保留完整时长、状态连续性、真实产品和15000字符硬上限。未做真实录音或视频测试。
+
+## v1.4
+转化型洗护使用视频默认必须完成使用前→使用中→使用后的视觉叙事。先分配结果时长，保留同人、同发长/发量、可比光线机位及合理时间跳跃，删除冗余展示；纯ASMR/产品/素材组件/非使用剧情为明确例外。AI演绎不充当功效证据，事实性结果须真实依据。维持通用完整时间轴及v1.3口播交付规则，未改Muse专属Skill。本次基于用户反馈和脚本结构复盘，尚未检查实际生成成片或投放验证。
