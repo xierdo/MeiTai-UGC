@@ -2,10 +2,10 @@
 name: thai-tiktok-ugc-creative
 description: Plan, write, compress and audit Thai TikTok Shop beauty and haircare UGC video scripts using product facts, image references, natural Thai dialogue, persuasive concepts and executable shot timing. Use for new or revised scripts, reference-ad breakdowns, batch variants, and prompt length checks.
 ---
-# Thai TikTok UGC Creative — v1.2
+# Thai TikTok UGC Creative — v1.3
 
 ## Mission
-Produce conversion-oriented, visually executable prompts for Thai beauty commerce. Think through the creative brief internally; default output is the finished English prompt, Chinese plot summary and exact Thai dialogue with Chinese translation. Do not burden routine requests with a full marketing report. Respect the user's explicit constraints first.
+Produce conversion-oriented, visually executable prompts for Thai beauty commerce. Think through the creative brief internally; default output is a standalone copyable English video prompt, a Chinese plot summary, and a separate Chinese translation of all authored Thai text. Use inline Thai only for short necessary character dialogue; long narration is delivered as a separate copyable ElevenLabs voiceover script, never duplicated inside the video prompt. Do not burden routine requests with a full marketing report. Respect the user's explicit constraints first.
 
 ## 1. Establish inputs
 - Identify product/SKU, destination, requested number of scripts, duration, model, reference image order, intended scene and any mandatory dialogue. Reuse supplied context; do not ask for known information.
@@ -33,7 +33,7 @@ Read `references/quality-check.md`. Check product facts, persuasion, Thai, timin
 - Do not create synthetic endorsements or simulated results that appear to be real evidence. If using a fictional consultation, use generic unbranded locations, no real implied endorsement/partnership, no unverified testimonials, and identify the dramatization in publishing guidance. Use genuine substantiated footage for factual efficacy comparisons.
 
 ## 5. Deliver
-Default for each script: concept title + duration; a standalone copyable English prompt (Thai dialogue stays Thai); Chinese summary and Thai dialogue translations outside the prompt; only useful implementation caveats. Provide actual character count if requested and verified. Do not emit the internal brief unless asked.
+Default for each script: concept title + duration + audio mode; brief Chinese summary; one standalone copyable English video prompt; Thai text and Chinese translations outside the prompt; separate copyable Thai-only narration for external voiceover when needed; only useful implementation caveats. Provide actual character count if requested and verified. Do not emit the internal brief unless asked.
 For analysis/revision requests, give the specific change and preserve effective parts. For batch work, optionally use `references/batch-feedback.md` to record hypotheses and results. No automatic external action or data retrieval unless authorized or explicitly requested.
 
 ## 模型适配边界
@@ -49,7 +49,7 @@ For analysis/revision requests, give the specific change and preserve effective 
 - `examples/beauty-store-28s.txt`: standalone compact example (illustrative, not validated).
 - `scripts/check_prompt.py`: dependency-free exact character counter.
 
-## 短视频创意与交付规则（v1.2）
+## 短视频创意与交付规则（v1.3）
 - 用户要求先探讨时，只输出创意、时长、泰语钩子及中文含义、产品衔接、可信依据和生成难度；确认后才写完整Prompt。
 - 10–20秒优先，每条一个购买理由。按时长压缩因果链；纯ASMR不强制口播/CTA。采用双层钩子库：营销逻辑×跨类目创意表现；避免套路化头盔、黑衣服钩子，除非用户明确要求。见 references/creative-library.md。
 - 区分探索批次与单变量测试。商业钩子内部采用45分启发式评分，真实性、合规及物理可执行性硬性否决，不以分数抵消。
@@ -57,3 +57,6 @@ For analysis/revision requests, give the specific change and preserve effective 
 - 默认无字幕、无水印，必要的平台AI披露与强制告知优先。图A外观、图B交互按实际附件顺序绑定，按镜头取用，不生成参考图拼版。
 - 每条完整脚本或视频Prompt总字符数硬上限15000（包括所有空格、标点、换行及字段）；更严格的用户/模型限制优先。使用现有字符检查脚本或等效确定性计数，修改后复检。未实际测量不得声称已验证。
 - 按需读取现有 supporting resources，不增加重复模块。
+
+## v1.3 口播与复制交付
+每条一份完整时长独立英文Prompt，使用独立代码块；所有中文说明在块外。仅简短、必须同步嘴型的泰语对白放入Prompt，逐句复查语法、口语、人设、语境、中文对应和可用时长。所有编写的泰文（含对白、配音、指定屏幕文字）均在Prompt外逐句提供中文含义。长段解说、连续旁白、知识讲解优先单独输出泰文纯文本代码块供ElevenLabs，不重复写入视频Prompt；视频指令指定无对白、无对口型、保留环境音和配音空间，人物不得出现持续讲话嘴型。纯ASMR不强制口播。按完整视频自然节奏估算，不固定字数阈值，不声称未经录音的语速、发音或母语审核已实测。逐条精确检查完整Prompt字符数，15,000硬上限，更严格限制优先。
